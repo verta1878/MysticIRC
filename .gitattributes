@@ -4,12 +4,12 @@
 *.ZIP binary
 *.linux-x86_64 binary
 *.exe binary
-# Source files — LF everywhere
-*.pas text eol=lf
-*.md text eol=lf
-*.TXT text eol=lf
+# Source files — let Git handle line endings per platform
+*.pas text
+*.md text
+*.TXT text
 *.sh text eol=lf
-*.py text eol=lf
+*.py text
 *.bat text eol=crlf
 
 # BBS/DOS text artifacts must stay CRLF regardless of host OS (cross-compile
