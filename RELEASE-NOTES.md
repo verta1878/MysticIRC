@@ -5,6 +5,46 @@
 **Live node:** Ecstasy BBS — FidoNet 152/158 — tnabbs.org
 
 ================================================================================
+## Session — November 20, 2026
+
+### mystic_makemenu — makemenu_rip v0.2 (Field Parity)
+
+5 TODO items completed for full field parity between makemenu_rip UI and
+the RecMenuInfo/RecMenuItem/RecMenuCmd record structures:
+
+1. **Item Detail: 7 missing fields added** (TODO #1)
+   - Fields 15-21: JumpHome, JumpEnd, ShowType, ReDraw, Timer, TimerType, TimerShow
+   - 3 new rows in DrawItemDetail (PASS 1 + PASS 2) + RunItemDetail case handlers
+   - TimerShow displayed as Yes/No, edited via Enter toggle
+   - Timer uses Word range (0-65535), ShowType/ReDraw/TimerType single digit (0-9)
+   - DETAIL_FIELDS constant: 15 → 22; command rows now start at index 22+
+
+2. **Menu Header editor screen** (TODO #2)
+   - New DrawMenuHeader + RunMenuHeader procedures (two-pass rendering)
+   - 14 RecMenuInfo fields: Description, Access, Fallback, DispFile, NodeStatus,
+     Header, Footer, DoneX, DoneY, MenuType, InputType, CharType, DispCols, Global
+   - Slash menu: added /H (Edit Header) as 6th option
+   - Ctrl+H keyboard shortcut (VK $48 → scan $0108)
+   - Status bar updated: /I-Ins /D-Del /C-Copy /P-Paste /H-Header ENTER-Edit ESC-Back
+
+3. **TimerShow persistence fixed** (TODO #3) — mrpdata.pas
+   - LoadMnu: parse 4th char of item Flags for TimerShow (>=4 chars → parse; else default True)
+   - SaveMnu: append Ord(TimerShow) as 4th char of Flags
+   - Item Flags format: ReDraw+TimerType+ShowType+TimerShow (was 3 chars, now 4)
+   - Backward compatible: old 3-char .mnu files load with TimerShow=True default
+
+4. **Copy/Paste: full field parity** (TODO #4)
+   - Paste now copies all 22 scalar fields (was 9): added ShowType, TimerType,
+     TimerShow, and all 8 jump fields (Up/Down/Left/Right/Escape/Tab/PgUp/PgDn/Home/End)
+   - Deep-copies command records (New + record assign per command pointer)
+
+5. **JumpID in command editor** (TODO #5) — verified already complete
+   - Field 3 in RunEditCommand: EditNumField 0-255
+
+Files changed: makemenu_rip.pas, mrpdata.pas
+Files unchanged: records.pas, all other units
+
+================================================================================
 ## Release: 1.11IRC A5 — 2026-10-29
 
 ### RIPView Engine (v1 COMPLETE)
