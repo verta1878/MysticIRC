@@ -32,7 +32,7 @@ Error \hdk\hspriv.h 292: Declaration missing ;
 Error \hdk\hspriv.h 306: Declaration missing ;
 Error \hdk\hspriv.h 306: Too many error or warning messages
 *** 26 errors in Compile ***
-
-        Available memory 199872
+
+        Available memory 199872
 
 ** error 1 ** deleting hslink.obj

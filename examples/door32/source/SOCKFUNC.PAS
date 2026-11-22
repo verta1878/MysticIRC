@@ -464,7 +464,7 @@ begin
      Result := (SockSelect(_SockDesc) > 00);
    {$ELSE}
      fd_Zero(ReadFDS);
-     fd_Set(_SockDesc, ReadFDS);
+     fd_Set(_SockDesc, ReadFDS);
 
      Temp := Select(_SockDesc + 01, @ReadFDS, nil, nil, 0);
      if (Temp > 0) then

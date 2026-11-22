@@ -228,5 +228,5 @@ Error hspriv.h 292: Multiple declaration for 'uchar'
 Error hspriv.h 292: Declaration missing ;
 Error hspriv.h 292: Too many error or warning messages
 *** 26 errors in Compile ***
-
-        Available memory 179456
+
+        Available memory 179456
