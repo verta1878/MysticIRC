@@ -354,7 +354,7 @@ Begin
   {$IFDEF WINDOWS}
   If OutBufPos > 0 Then Begin
     If Not TBBSCore(Core).LocalMode Then
-      TBBSCore(Core).Client.WriteBuf(OutBuffer, OutBufPos);
+      TIOSocket(TBBSCore(Core).Client).WriteBufEscaped(OutBuffer, OutBufPos);
 
     { A4: In local mode, flush to console directly }
     If TBBSCore(Core).LocalMode Then
